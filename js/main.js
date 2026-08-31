@@ -20,7 +20,11 @@ const inputCondition = formRegistration.condition_validation
 
 formRegistration.addEventListener('submit', e => {
     // supprimer tous les messages d'erreur
-    document.querySelectorAll('.error-message').forEach(span => span.remove())
+    document.querySelectorAll('.error-message')
+        .forEach(span => span.remove())
+    document.querySelectorAll('select,input')
+        .forEach(ipt => ipt.setCustomValidity(null))
+    
     // créer un objet sur base des valeurs des inputs
     const values = {
         first_name: inputFirstName.value,
@@ -34,11 +38,13 @@ formRegistration.addEventListener('submit', e => {
     if(result.error) {
         // parcourir les erreurs pour les afficher
         for (let error of JSON.parse(result.error.message)) {
+            /** @type {HTMLInputElement} */
             const input = document.querySelector('[name=' + error.path[0] + ']')
             const spanMessage = document.createElement('span')
             spanMessage.classList.add('error-message')
             spanMessage.innerText = error.message
             input.after(spanMessage)
+            input.setCustomValidity(error.message)
         }
         e.preventDefault()
         return
