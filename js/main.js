@@ -18,12 +18,19 @@ const selectCountry = formRegistration.country
 /** @type {HTMLInputElement} */
 const inputCondition = formRegistration.condition_validation
 
+document.querySelectorAll('select,input')
+    .forEach(i => {
+        i.addEventListener('input', e => {
+            i.setCustomValidity('')
+        })
+        i.nextElementSibling('.error')
+    })
+
 formRegistration.addEventListener('submit', e => {
+    
     // supprimer tous les messages d'erreur
     document.querySelectorAll('.error-message')
         .forEach(span => span.remove())
-    document.querySelectorAll('select,input')
-        .forEach(ipt => ipt.setCustomValidity(null))
     
     // créer un objet sur base des valeurs des inputs
     const values = {
