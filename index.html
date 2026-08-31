@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/main.css">
+    <script type="module" src="./js/main.js" defer></script>
+</head>
+<body>
+    <form name="registration" action="/result.html">
+        <div>
+            <label for="fname">Prénom</label>
+            <input id="fname" name="first_name" type="text">
+        </div>
+        <div>
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number">
+        </div>
+        <div>
+            <label for="country">Pays</label>
+            <select id="country" name="country">
+                <option value="BE">Belgium</option>
+                <option value="FR">France</option>
+                <option value="IT">Italy</option>
+            </select>
+        </div>
+        <div>
+            <label for="condition_validation">J'accepte les conditions ...</label>
+            <input id="condition_validation" name="condition_validation" type="checkbox">
+        </div>
+        <div>
+            <button>Envoyer</button>
+        </div>
+    </form>
+</body>
+</html>
